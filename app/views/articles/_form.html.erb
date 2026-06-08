@@ -1,0 +1,74 @@
+<div class="container py-5" style="max-width: 800px;">
+
+  <div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+      <h1 class="display-5 fw-bold mb-1"><%= @title + " Article" %></h1>
+      <p class="text-muted mb-0">
+        Draft and publish high-quality editorial content for your readers.
+      </p>
+    </div>
+
+    <%= link_to "Home",
+        root_path,
+        class: "btn btn-outline-primary rounded-pill" %>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-lg-5">
+
+      <%= form_with model: @article, class: "needs-validation" do |form| %>
+
+        <% if form.object.errors.any? %>
+          <div class="alert alert-danger mb-4">
+            <%= form.object.errors.full_messages.first %>
+          </div>
+        <% end %>
+
+        <div class="mb-4">
+          <%= form.label :title,
+              class: "form-label fw-semibold text-primary" %>
+
+          <%= form.text_field :title,
+              class: "form-control form-control-lg border-0 border-bottom rounded-0 shadow-none",
+              placeholder: "Enter a compelling headline..." %>
+        </div>
+
+        <div class="mb-4">
+          <%= form.label :content,
+              class: "form-label fw-semibold text-primary" %>
+
+          <%= form.text_area :content,
+              rows: 12,
+              class: "form-control border-0 border-bottom rounded-0 shadow-none",
+              placeholder: "Start writing your story here..." %>
+        </div>
+
+         <div class="mb-4">
+          <%= form.label :image,
+              class: "form-label fw-semibold text-primary" %>
+
+          <%= form.file_field :image,
+              class: "form-control border-0 border-bottom rounded-0 shadow-none" %>
+        </div>
+
+        <div class="d-grid gap-3">
+
+          <%= form.submit "Publish Article",
+              class: "btn btn-primary btn-lg py-3" %>
+
+          <div class="row g-3">
+            <div class="col">
+              <%= link_to "Cancel",
+                  root_path,
+                  class: "btn btn-outline-danger w-100 py-2" %>
+            </div>
+          </div>
+
+        </div>
+
+      <% end %>
+
+    </div>
+  </div>
+
+</div>

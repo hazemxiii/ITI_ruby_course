@@ -31,6 +31,11 @@ gem "solid_cable"
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
+gem 'whenever', require: false
+
+# gem "bootstrap", "~> 5.3"
+# gem "sassc-rails"
+
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
 gem "kamal", require: false
 
@@ -64,7 +69,3 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-
-# gem "tailwindcss-rails", "~> 4.4"
-
-gem "cssbundling-rails", "~> 1.4"

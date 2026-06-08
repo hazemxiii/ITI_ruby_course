@@ -1,0 +1,60 @@
+<div class="min-vh-100 d-flex flex-column justify-content-center align-items-center bg-light position-relative overflow-hidden">
+
+  <div class="position-absolute top-0 end-0 translate-middle bg-primary opacity-10 rounded-circle" style="width:500px;height:500px;filter:blur(80px);"></div>
+  <div class="position-absolute bottom-0 start-0 translate-middle bg-secondary opacity-10 rounded-circle" style="width:400px;height:400px;filter:blur(80px);"></div>
+
+  <div class="w-100 px-3" style="max-width: 520px;">
+
+    <div class="text-center mb-4">
+      <h1 class="fw-bold text-primary display-6 mb-1">Lab 4</h1>
+      <p class="text-muted small">Stay informed with high-density editorial updates from around the globe.</p>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 p-4">
+
+      <h2 class="fw-semibold mb-4">Join the Flow.</h2>
+
+      <%= form_with model: @user, url: registration_path, class: "d-grid gap-3" do |form| %>
+
+        <div>
+          <label class="form-label text-muted small">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text">@</span>
+            <%= form.email_field :email_address,
+              class: "form-control",
+              placeholder: "name@example.com" %>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label text-muted small">Password</label>
+          <div class="input-group">
+            <span class="input-group-text">🔒</span>
+            <%= form.password_field :password,
+              class: "form-control",
+              placeholder: "••••••••" %>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label text-muted small">Confirm Password</label>
+          <div class="input-group">
+            <span class="input-group-text">🔒</span>
+            <%= form.password_field :password_confirmation,
+              class: "form-control",
+              placeholder: "••••••••" %>
+          </div>
+        </div>
+
+        <%= form.submit "Create Account", class: "btn btn-primary w-100 py-2 fw-semibold" %>
+
+      <% end %>
+    </div>
+
+    <p class="text-center mt-3 text-muted small">
+      Already have an account?
+      <%= link_to "Sign In", session_path, class: "fw-semibold text-decoration-none" %>
+    </p>
+
+  </div>
+</div>

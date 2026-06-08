@@ -1,0 +1,67 @@
+    <div class="card border-0 shadow-sm mb-4 overflow-hidden">
+  <% if @article.image.attached? %>
+    <%= image_tag @article.image,
+        class: "card-img-top",
+        style: "height: 250px; object-fit: cover;" %>
+  <% end %>
+
+      <div class="card-body p-4">
+
+        <h2 class="card-title fw-bold mb-3">
+          <%= @article.title %>
+        </h2>
+
+        <p class="card-text text-muted mb-4">
+          <%= truncate(@article.content, length: 250) %>
+        </p>
+        <div class="text-secondary small mb-4">
+          <div>
+            <strong>Author:</strong>
+            <%= @article.user.email_address %>
+          </div>
+          <% if @article.reports != nil %>
+          <div>
+            <strong>Reports:</strong>
+            <%= @article.reports %>
+          </div>
+          <% end %>
+          <div>
+            <strong>Created:</strong>
+            <%= @article.created_at.strftime("%B %d, %Y %I:%M %p") %>
+          </div>
+
+          <div>
+            <strong>Updated:</strong>
+            <%= @article.updated_at.strftime("%B %d, %Y %I:%M %p") %>
+          </div>
+        </div>
+        <div class="border-top pt-3 d-flex justify-content-between align-items-center">
+
+          <div class="d-flex gap-2">
+            <% if Current.user != @article.user %>
+            <%= button_to "Report",
+                report_article_path(@article),
+                method: :post,
+                data: { turbo_confirm: "Are you sure to report this article?" },
+                class: "btn btn-outline-danger btn-sm" %>
+              <% end %>
+            <% if Current.user == @article.user %>
+            <%= link_to "Edit",
+                edit_article_path(@article),
+                class: "btn btn-outline-primary btn-sm" %>
+
+            <%= button_to "Delete",
+                article_path(@article),
+                method: :delete,
+                data: { turbo_confirm: "Are you sure?" },
+                class: "btn btn-outline-danger btn-sm" %>
+          </div>
+            <% end %>
+
+          <%= link_to "Back",
+              root_path,
+              class: "btn btn-primary btn-sm rounded-pill" %>
+        </div>
+
+      </div>
+    </div>

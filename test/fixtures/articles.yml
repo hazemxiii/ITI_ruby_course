@@ -2,8 +2,12 @@
 
 one:
   title: MyString
-  isbn: MyString
+  content: MyString
+  image: MyString
+  reports: 1
 
 two:
   title: MyString
-  isbn: MyString
+  content: MyString
+  image: MyString
+  reports: 1
